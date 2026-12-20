@@ -33,6 +33,7 @@ jobs:
         working-directory: waraq_reader
         run: |
           flutter create --org app.waraq --project-name waraq_reader --platforms=android .
+          sed -i 's/pdfrx: \^3.7.1/pdfrx: ^2.4.5/' pubspec.yaml
           flutter pub get
           flutter build apk --release --split-per-abi
 
