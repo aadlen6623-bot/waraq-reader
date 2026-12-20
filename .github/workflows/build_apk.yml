@@ -1,11 +1,7 @@
 name: Build Waraq Android APK
 
 on:
-            sed -i 's/pdfrx: \^3.7.1/pdfrx: ^2.4.5/' pubspec.yaml
-          flutter create --no-pub --org app.waraq --project-name waraq_reader --platforms=android .
-          flutter pub get
-          flutter build apk --release --split-per-abi
-          
+  workflow_dispatch:
   push:
     branches: [ main, master ]
 
@@ -36,8 +32,8 @@ jobs:
       - name: Generate Android files & build APK
         working-directory: waraq_reader
         run: |
-          flutter create --org app.waraq --project-name waraq_reader --platforms=android .
           sed -i 's/pdfrx: \^3.7.1/pdfrx: ^2.4.5/' pubspec.yaml
+          flutter create --no-pub --org app.waraq --project-name waraq_reader --platforms=android .
           flutter pub get
           flutter build apk --release --split-per-abi
 
@@ -46,3 +42,4 @@ jobs:
         with:
           name: waraq-reader-apk
           path: waraq_reader/build/app/outputs/flutter-apk/*.apk
+
