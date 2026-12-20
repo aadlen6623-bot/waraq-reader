@@ -14,7 +14,7 @@ jobs:
 
       - name: Unzip Waraq project
         run: |
-          unzip -o waraq_reader_flutter.zip
+          unzip -o waraq_reader_flutter(1).zip
           ls -la waraq_reader
 
       - name: Set up Java 17
