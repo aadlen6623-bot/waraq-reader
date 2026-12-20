@@ -35,6 +35,7 @@ jobs:
           sed -i 's/pdfrx: \^3.7.1/pdfrx: ^2.4.5/' pubspec.yaml
           flutter create --no-pub --org app.waraq --project-name waraq_reader --platforms=android .
           flutter pub get
+          find "$HOME/.pub-cache" -name "pdf_file_cache.dart" -exec sed -i 's/cache\.blockSize/cache!.blockSize/g; s/cache\.read(/cache!.read(/g' {} +
           flutter build apk --release --split-per-abi
 
       - name: Upload APK artifact
@@ -42,4 +43,3 @@ jobs:
         with:
           name: waraq-reader-apk
           path: waraq_reader/build/app/outputs/flutter-apk/*.apk
-
