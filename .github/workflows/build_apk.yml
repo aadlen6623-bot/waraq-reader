@@ -33,6 +33,7 @@ jobs:
         working-directory: waraq_reader
         run: |
           sed -i 's/pdfrx: \^3.7.1/pdfrx: ^2.4.5/' pubspec.yaml
+          sed -i 's/file_picker: \^8.1.4/file_picker: ^10.3.1/' pubspec.yaml
           flutter create --no-pub --org app.waraq --project-name waraq_reader --platforms=android .
           flutter pub get
           find "$HOME/.pub-cache" -name "pdf_file_cache.dart" -exec sed -i 's/cache\.blockSize/cache!.blockSize/g; s/cache\.read(/cache!.read(/g' {} +
