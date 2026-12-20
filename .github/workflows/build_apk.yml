@@ -1,7 +1,11 @@
 name: Build Waraq Android APK
 
 on:
-  workflow_dispatch:
+            sed -i 's/pdfrx: \^3.7.1/pdfrx: ^2.4.5/' pubspec.yaml
+          flutter create --no-pub --org app.waraq --project-name waraq_reader --platforms=android .
+          flutter pub get
+          flutter build apk --release --split-per-abi
+          
   push:
     branches: [ main, master ]
 
