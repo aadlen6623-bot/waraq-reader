@@ -14,7 +14,7 @@ jobs:
 
       - name: Unzip Waraq project
         run: |
-          unzip -o "waraq_reader_v3.zip"
+          unzip -o "waraq_reader_v3.zip" -d waraq_reader
           ls -la waraq_reader
 
       - name: Set up Java 17
